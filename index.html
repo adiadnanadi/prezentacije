@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Prezentacija — ETS Tuzla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080f;
+  --surface:#0e0e1a;
+  --surface2:#161625;
+  --border:#ffffff0f;
+  --border2:#ffffff18;
+  --blue:#3b6ef0;
+  --blue2:#5b87ff;
+  --cyan:#00c8e0;
+  --gold:#f0b429;
+  --gold2:#ffd166;
+  --green:#00d48a;
+  --red:#ff4f6a;
+  --text:#eeeef5;
+  --text2:#9090b0;
+  --text3:#55556a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  font-family:'Crimson Pro',Georgia,serif;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* --- BACKGROUND --- */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% -10%,rgba(59,110,240,.18) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 110%,rgba(0,200,224,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(240,180,41,.05) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;z-index:0;
+}
+
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:40px 24px 100px}
+
+/* --- HEADER --- */
+header{
+  padding:60px 0 56px;
+  position:relative;
+}
+.header-top{
+  display:flex;align-items:center;gap:14px;margin-bottom:28px;
+}
+.header-badge{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;
+  color:var(--cyan);background:rgba(0,200,224,.1);
+  border:1px solid rgba(0,200,224,.25);
+  border-radius:2px;padding:4px 10px;text-transform:uppercase;
+}
+.header-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(0,200,224,.4),transparent)}
+
+header h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.6rem,6vw,4.2rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-.03em;
+  color:var(--text);
+}
+header h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--blue2),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.header-sub{
+  font-size:1.1rem;color:var(--text2);margin-top:14px;font-style:italic;font-weight:300;
+}
+.header-meta{
+  display:flex;gap:24px;margin-top:28px;flex-wrap:wrap;
+}
+.meta-chip{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;
+  color:var(--text3);display:flex;align-items:center;gap:6px;
+}
+.meta-chip span{display:inline-block;width:6px;height:6px;border-radius:50%;}
+.meta-chip .dot-blue{background:var(--blue)}
+.meta-chip .dot-gold{background:var(--gold)}
+.meta-chip .dot-green{background:var(--green)}
+
+/* --- CARD --- */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:8px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:24px;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);
+}
+.card-head{
+  padding:20px 28px 0;
+  display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:16px;
+  margin-bottom:0;
+}
+.card-head-icon{
+  width:32px;height:32px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.icon-blue{background:rgba(59,110,240,.2);color:var(--blue2)}
+.icon-gold{background:rgba(240,180,41,.2);color:var(--gold)}
+.icon-cyan{background:rgba(0,200,224,.2);color:var(--cyan)}
+.card-head-label{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--text2);
+}
+.card-body{padding:24px 28px 28px}
+
+/* --- FIELDS --- */
+.field-grid{display:grid;gap:16px;margin-bottom:16px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g1{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:6px}
+label{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--text3);
+}
+input,select,textarea{
+  font-family:'Crimson Pro',serif;font-size:15px;
+  background:var(--surface2);
+  border:1px solid var(--border2);
+  border-radius:5px;color:var(--text);
+  padding:11px 14px;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+  width:100%;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue);
+  background:#12122a;
+  box-shadow:0 0 0 3px rgba(59,110,240,.15);
+}
+input::placeholder,textarea::placeholder{color:var(--text3);font-style:italic}
+select option{background:#1a1a30}
+textarea{resize:vertical;min-height:90px;line-height:1.6}
+
+/* --- SLIDE COUNT VISUAL --- */
+.slide-count-wrap{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;
+}
+.slide-opt{
+  border:1px solid var(--border2);border-radius:6px;padding:12px 14px;cursor:pointer;
+  background:var(--surface2);transition:all .2s;text-align:center;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--text2);
+}
+.slide-opt:hover{border-color:var(--blue);color:var(--text)}
+.slide-opt.active{border-color:var(--blue);background:rgba(59,110,240,.15);color:var(--blue2)}
+.slide-opt .num{
+  font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;
+  display:block;margin-bottom:4px;
+  background:linear-gradient(135deg,var(--blue2),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.slide-opt.active .num{-webkit-text-fill-color:var(--blue2)}
+
+/* --- THEME PICKER --- */
+.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.theme-opt{
+  border:1px solid var(--border2);border-radius:6px;padding:10px 8px;cursor:pointer;
+  background:var(--surface2);transition:all .2s;text-align:center;
+}
+.theme-opt:hover{border-color:var(--border)}
+.theme-opt.active{border-color:var(--blue);background:rgba(59,110,240,.12)}
+.theme-swatch{
+  height:28px;border-radius:4px;margin-bottom:7px;
+}
+.theme-name{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--text2);text-transform:uppercase}
+
+/* --- BUTTON --- */
+.btn-generate{
+  width:100%;padding:16px 28px;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  border:none;border-radius:6px;
+  font-family:'Syne',sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;
+  color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  transition:all .25s;
+  position:relative;overflow:hidden;
+  margin-top:8px;
+}
+.btn-generate::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  opacity:0;transition:opacity .25s;
+}
+.btn-generate:hover:not(:disabled)::before{opacity:1}
+.btn-generate:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 32px rgba(59,110,240,.4)}
+.btn-generate:disabled{opacity:.45;cursor:not-allowed}
+.btn-generate span,.btn-generate .spinner{position:relative;z-index:1}
+
+.spinner{
+  width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin .7s linear infinite;display:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* --- STATUS --- */
+.status{
+  display:none;margin-top:16px;padding:12px 16px;border-radius:5px;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.5px;
+  align-items:center;gap:10px;
+}
+.status.info{display:flex;background:rgba(59,110,240,.1);border:1px solid rgba(59,110,240,.2);color:var(--blue2)}
+.status.success{display:flex;background:rgba(0,212,138,.1);border:1px solid rgba(0,212,138,.2);color:var(--green)}
+.status.error{display:flex;background:rgba(255,79,106,.1);border:1px solid rgba(255,79,106,.2);color:var(--red)}
+.status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.status.info .status-dot{background:var(--blue2);animation:pulse 1.2s ease infinite}
+.status.success .status-dot{background:var(--green)}
+.status.error .status-dot{background:var(--red)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* --- RESULT --- */
+.result-wrap{display:none;margin-top:32px}
+.result-wrap.show{display:block}
+
+.result-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;flex-wrap:wrap;gap:12px;
+}
+.result-title{
+  font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;
+  color:var(--text);
+}
+.result-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.btn-sm{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;
+  padding:9px 16px;border-radius:5px;cursor:pointer;border:none;
+  transition:all .2s;text-transform:uppercase;
+}
+.btn-outline{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue2)}
+.btn-gold-sm{background:rgba(240,180,41,.15);color:var(--gold);border:1px solid rgba(240,180,41,.3)}
+.btn-gold-sm:hover{background:rgba(240,180,41,.25)}
+.btn-green-sm{background:rgba(0,212,138,.15);color:var(--green);border:1px solid rgba(0,212,138,.3)}
+.btn-green-sm:hover{background:rgba(0,212,138,.25)}
+
+/* --- EDITOR --- */
+.editor-wrap{
+  background:#070712;border:1px solid var(--border2);border-radius:6px;overflow:hidden;
+}
+.editor-bar{
+  background:#0a0a1f;padding:10px 16px;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.editor-dot{width:10px;height:10px;border-radius:50%}
+.editor-fname{font-family:'Space Mono',monospace;font-size:10px;color:var(--text3);margin-left:6px}
+.editor-lang{
+  margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;
+  color:var(--cyan);background:rgba(0,200,224,.1);
+  border:1px solid rgba(0,200,224,.2);border-radius:2px;padding:2px 7px;text-transform:uppercase;
+}
+#latexOut{
+  display:block;width:100%;min-height:360px;
+  background:transparent;color:#8ab4f8;
+  font-family:'Space Mono',monospace;font-size:12px;line-height:1.7;
+  padding:20px;border:none;outline:none;resize:vertical;
+  white-space:pre;overflow-x:auto;
+}
+
+/* --- COMPILE --- */
+.compile-card{display:none;margin-top:20px}
+.compile-card.show{display:block}
+.compile-inner{padding:20px 24px 24px}
+.compile-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+
+.pdf-frame-wrap{display:none;background:#2c2c2c;border-radius:5px;overflow:hidden}
+.pdf-frame-wrap.show{display:block}
+#pdfFrame{width:100%;height:680px;border:none;display:block}
+
+.compile-note{font-family:'Space Mono',monospace;font-size:10px;color:var(--text3);margin-top:12px;line-height:1.8}
+.compile-note strong{color:var(--text2)}
+
+/* --- DIVIDER --- */
+.ornament{
+  text-align:center;margin:36px 0 28px;
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:6px;
+  color:var(--text3);
+}
+
+/* --- INFO HINT --- */
+.hint-box{
+  background:rgba(240,180,41,.07);border:1px solid rgba(240,180,41,.18);
+  border-radius:5px;padding:12px 16px;margin-bottom:18px;
+  font-family:'Space Mono',monospace;font-size:10px;color:#a08030;line-height:1.8;letter-spacing:.3px;
+}
+.hint-box strong{color:#c09040}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(59,110,240,.35);border-radius:3px}
+
+@media(max-width:640px){
+  .card-body{padding:18px 16px 20px}
+  .card-head{padding:16px 16px 14px}
+  .g2,.g3{grid-template-columns:1fr}
+  .theme-grid{grid-template-columns:repeat(2,1fr)}
+  .slide-count-wrap{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="header-badge">ETS Tuzla</div>
+      <div class="header-line"></div>
+    </div>
+    <h1>Generator<br><em>Beamer Prezentacija</em></h1>
+    <p class="header-sub">Unesite podatke — AI generiše kompletnu LaTeX Beamer prezentaciju</p>
+    <div class="header-meta">
+      <div class="meta-chip"><span class="dot-blue"></span>Mistral Large</div>
+      <div class="meta-chip"><span class="dot-gold"></span>LaTeX Beamer</div>
+      <div class="meta-chip"><span class="dot-green"></span>TeXLive kompajler</div>
+    </div>
+  </header>
+
+  <!-- CARD: NASTAVNIK -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-head-icon icon-blue">👤</div>
+      <div class="card-head-label">Nastavnik i škola</div>
+    </div>
+    <div class="card-body">
+      <div class="field-grid g2">
+        <div class="field">
+          <label>Škola</label>
+          <input type="text" id="skola" value="Elektrotehnička škola Tuzla">
+        </div>
+        <div class="field">
+          <label>Nastavnik (ime i titula)</label>
+          <input type="text" id="nastavnik" value="Adnan Sahanić, dipl. ing. el. teh.">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD: PREDMET -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-head-icon icon-cyan">📚</div>
+      <div class="card-head-label">Predmet i tema</div>
+    </div>
+    <div class="card-body">
+      <div class="field-grid g2" style="margin-bottom:16px">
+        <div class="field">
+          <label>Predmet</label>
+          <input type="text" id="predmet" placeholder="npr. Elektronika, Matematika...">
+        </div>
+        <div class="field">
+          <label>Tema prezentacije</label>
+          <input type="text" id="tema" placeholder="npr. TTL logička kola, Kirchhoffovi zakoni...">
+        </div>
+      </div>
+      <div class="field-grid g2">
+        <div class="field">
+          <label>Razred / smjer</label>
+          <input type="text" id="razred" placeholder="npr. Četvrti (IV) — Elektroničar">
+        </div>
+        <div class="field">
+          <label>Tip prezentacije</label>
+          <select id="tipPrezentacije">
+            <option value="predavanje">Predavanje (nova nastavna jedinica)</option>
+            <option value="ponavljanje">Ponavljanje i utvrđivanje</option>
+            <option value="laboratorij">Laboratorijske vježbe</option>
+            <option value="seminar">Seminarski rad / projekt</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD: BROJ SLAJDOVA + TEMA -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-head-icon icon-gold">🎨</div>
+      <div class="card-head-label">Broj slajdova i stil</div>
+    </div>
+    <div class="card-body">
+      <label style="display:block;margin-bottom:10px">Broj slajdova</label>
+      <div class="slide-count-wrap">
+        <div class="slide-opt" onclick="setSlides(15,this)">
+          <span class="num">15</span>Kratka
+        </div>
+        <div class="slide-opt active" onclick="setSlides(22,this)">
+          <span class="num">22</span>Standardna
+        </div>
+        <div class="slide-opt" onclick="setSlides(30,this)">
+          <span class="num">30</span>Detaljna
+        </div>
+      </div>
+      <input type="hidden" id="brojSlajdova" value="22">
+
+      <label style="display:block;margin-bottom:10px;margin-top:16px">Beamer tema boja</label>
+      <div class="theme-grid">
+        <div class="theme-opt active" onclick="setTheme('Madrid blue',this)">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#004987,#0072c6)"></div>
+          <div class="theme-name">Madrid plava</div>
+        </div>
+        <div class="theme-opt" onclick="setTheme('Boadilla teal',this)">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#006060,#00a090)"></div>
+          <div class="theme-name">Teal zelena</div>
+        </div>
+        <div class="theme-opt" onclick="setTheme('Warsaw dark',this)">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#1a1a2e,#3b3b6b)"></div>
+          <div class="theme-name">Tamna</div>
+        </div>
+        <div class="theme-opt" onclick="setTheme('AnnArbor red',this)">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#8b0000,#c0392b)"></div>
+          <div class="theme-name">Crvena</div>
+        </div>
+      </div>
+      <input type="hidden" id="beamerTema" value="Madrid blue">
+
+      <div class="field-grid g1" style="margin-top:4px">
+        <div class="field">
+          <label>Dodatne napomene (opciono)</label>
+          <textarea id="napomene" placeholder="npr. Korelacija sa Osnovama elektrotehnike. Uključiti circuitikz dijagrame. Fokus na formule..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERATE -->
+  <button class="btn-generate" id="genBtn" onclick="generatePrez()">
+    <span id="btnTxt">✦ Generiši Prezentaciju</span>
+    <div class="spinner" id="btnSpin"></div>
+  </button>
+  <div class="status" id="status">
+    <div class="status-dot"></div>
+    <span id="statusTxt"></span>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-wrap" id="resultWrap">
+    <div class="ornament">— ✦ —</div>
+    <div class="result-topbar">
+      <div class="result-title">LaTeX Beamer kod</div>
+      <div class="result-actions">
+        <button class="btn-sm btn-outline" onclick="copyLatex()">⎘ Kopiraj</button>
+        <button class="btn-sm btn-outline" onclick="downloadLatex()">↓ Skini .tex</button>
+        <button class="btn-sm btn-gold-sm" onclick="showCompile()">▶ Kompajliraj → PDF</button>
+      </div>
+    </div>
+    <div class="editor-wrap">
+      <div class="editor-bar">
+        <div class="editor-dot" style="background:#ff5f57"></div>
+        <div class="editor-dot" style="background:#febc2e"></div>
+        <div class="editor-dot" style="background:#28c840"></div>
+        <span class="editor-fname">prezentacija.tex</span>
+        <span class="editor-lang">LaTeX Beamer</span>
+      </div>
+      <textarea id="latexOut" spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <!-- COMPILE -->
+  <div class="card compile-card" id="compileCard">
+    <div class="card-head">
+      <div class="card-head-icon icon-green">📄</div>
+      <div class="card-head-label">Online LaTeX kompajler</div>
+    </div>
+    <div class="compile-inner">
+      <div class="status" id="compStatus">
+        <div class="status-dot"></div>
+        <span id="compStatusTxt"></span>
+      </div>
+      <div class="compile-row">
+        <button class="btn-sm btn-green-sm" onclick="compileTexlive()">▶ Kompajliraj → PDF</button>
+        <button class="btn-sm btn-gold-sm" onclick="openOverleaf()">⚡ Otvori u Overleaf</button>
+      </div>
+      <div class="pdf-frame-wrap" id="pdfWrap">
+        <iframe id="pdfFrame" title="PDF Preview"></iframe>
+      </div>
+      <p class="compile-note">
+        ⓘ <strong>Kompajliraj</strong> šalje LaTeX na TeXLive.net server i prikazuje PDF inline.<br>
+        ⓘ <strong>Overleaf</strong> otvara u novom tabu — klikni Recompile pa Download PDF.<br>
+        ⓘ Beamer prezentacije zahtijevaju 2–3 kompajliranja radi cross-referenci.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Odabir broja slajdova
+function setSlides(n,el){
+  document.getElementById('brojSlajdova').value=n;
+  document.querySelectorAll('.slide-opt').forEach(e=>e.classList.remove('active'));
+  el.classList.add('active');
+}
+// Odabir teme
+function setTheme(t,el){
+  document.getElementById('beamerTema').value=t;
+  document.querySelectorAll('.theme-opt').forEach(e=>e.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// =====================
+// REFERENTNI DOKUMENT
+// =====================
+const ORIGINAL_PREZ = `\\documentclass[aspectratio=169, 11pt]{beamer}
+\\usepackage[utf8]{inputenc}
+\\usepackage[T1]{fontenc}
+\\usepackage[croatian]{babel}
+\\usepackage{graphicx}
+\\usepackage{tikz}
+\\usepackage{circuitikz}
+\\usepackage{booktabs}
+\\usepackage{colortbl}
+\\usepackage{fontawesome5}
+\\usepackage{tcolorbox}
+\\usepackage{multicol}
+\\usepackage{xcolor}
+\\usepackage{amsmath}
+\\usepackage{array}
+\\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, decorations.markings, patterns, shadows}
+\\ctikzset{bipoles/thickness=1,bipoles/length=0.8cm,tripoles/thickness=1.2,tripoles/npn/width=1.0,tripoles/npn/height=1.2,tripoles/pnp/width=1.0,tripoles/pnp/height=1.2,resistors/scale=0.7,diodes/scale=0.65}
+\\definecolor{primaryblue}{RGB}{0, 73, 135}
+\\definecolor{secondaryblue}{RGB}{0, 114, 198}
+\\definecolor{accentorange}{RGB}{230, 126, 34}
+\\definecolor{accentgreen}{RGB}{39, 174, 96}
+\\definecolor{darkgray}{RGB}{44, 62, 80}
+\\definecolor{lightgray}{RGB}{236, 240, 241}
+\\definecolor{warningred}{RGB}{192, 57, 43}
+\\definecolor{goldcolor}{RGB}{241, 196, 15}
+\\definecolor{purplecolor}{RGB}{142, 68, 173}
+\\usetheme{Madrid}
+\\usecolortheme{default}
+\\setbeamercolor{structure}{fg=primaryblue}
+\\setbeamercolor{palette primary}{bg=primaryblue, fg=white}
+\\setbeamercolor{palette secondary}{bg=secondaryblue, fg=white}
+\\setbeamercolor{palette tertiary}{bg=darkgray, fg=white}
+\\setbeamercolor{frametitle}{bg=primaryblue, fg=white}
+\\setbeamercolor{title}{fg=white, bg=primaryblue}
+\\setbeamercolor{subtitle}{fg=lightgray}
+\\setbeamercolor{block title}{bg=primaryblue, fg=white}
+\\setbeamercolor{block body}{bg=lightgray, fg=darkgray}
+\\setbeamercolor{block title example}{bg=accentgreen, fg=white}
+\\setbeamercolor{block body example}{bg=lightgray, fg=darkgray}
+\\setbeamercolor{block title alerted}{bg=warningred, fg=white}
+\\setbeamercolor{block body alerted}{bg=lightgray, fg=darkgray}
+\\setbeamercolor{itemize item}{fg=accentorange}
+\\setbeamercolor{itemize subitem}{fg=secondaryblue}
+\\setbeamercolor{enumerate item}{fg=accentorange}
+\\setbeamerfont{title}{size=\\LARGE, series=\\bfseries}
+\\setbeamerfont{frametitle}{size=\\Large, series=\\bfseries}
+\\setbeamertemplate{itemize item}{\\faAngleRight}
+\\setbeamertemplate{itemize subitem}{\\faChevronRight}
+\\setbeamertemplate{navigation symbols}{}
+\\setbeamertemplate{footline}{
+    \\leavevmode%
+    \\hbox{%
+        \\begin{beamercolorbox}[wd=.333333\\paperwidth,ht=2.5ex,dp=1ex,center]{author in head/foot}%
+            \\usebeamerfont{author in head/foot}\\insertshortauthor
+        \\end{beamercolorbox}%
+        \\begin{beamercolorbox}[wd=.333333\\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+            \\usebeamerfont{title in head/foot}\\insertshorttitle
+        \\end{beamercolorbox}%
+        \\begin{beamercolorbox}[wd=.333333\\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+            \\usebeamerfont{date in head/foot}\\insertshortdate{}\\hspace*{2em}
+            \\insertframenumber{} / \\inserttotalframenumber\\hspace*{2ex}
+        \\end{beamercolorbox}}%
+    \\vskip0pt%
+}
+\\tcbuselibrary{skins, breakable}
+\\newtcolorbox{infobox}[1][]{enhanced,colback=lightgray,colframe=primaryblue,arc=2mm,boxrule=1pt,left=3pt,right=3pt,top=3pt,bottom=3pt,fonttitle=\\bfseries\\small,title=#1,attach boxed title to top left={yshift=-2mm,xshift=3mm},boxed title style={colback=primaryblue,arc=1mm}}
+\\newtcolorbox{importantbox}{enhanced,colback=warningred!10,colframe=warningred,arc=2mm,boxrule=1pt,left=3pt,right=3pt,top=3pt,bottom=3pt}
+\\newtcolorbox{successbox}{enhanced,colback=accentgreen!10,colframe=accentgreen,arc=2mm,boxrule=1pt,left=3pt,right=3pt,top=3pt,bottom=3pt}
+\\title[TTL logika]{Tranzistorsko-tranzistorski logicki sklopovi (TTL)}
+\\subtitle{Elektronika}
+\\author[A. Sahanic]{Adnan Sahanic, dipl. ing. el. teh.}
+\\institute[ETS]{Elektrotehnička škola Tuzla}
+\\date{\\today}
+\\begin{document}
+% SLAJD 1: NASLOVNI...
+% (ostatak dokumenta)
+\\end{document}`;
+
+async function generatePrez() {
+  const nastavnik = document.getElementById('nastavnik').value.trim();
+  const skola = document.getElementById('skola').value.trim();
+  const predmet = document.getElementById('predmet').value.trim();
+  const tema = document.getElementById('tema').value.trim();
+  const razred = document.getElementById('razred').value.trim();
+  const tipPrez = document.getElementById('tipPrezentacije').value;
+  const brojSlajdova = document.getElementById('brojSlajdova').value;
+  const beamerTema = document.getElementById('beamerTema').value;
+  const napomene = document.getElementById('napomene').value.trim();
+
+  if (!predmet) return setStatus('error','Unesite naziv predmeta!');
+  if (!tema) return setStatus('error','Unesite temu prezentacije!');
+  if (!razred) return setStatus('error','Unesite razred!');
+
+  setLoading(true);
+  setStatus('info',`Generisanje prezentacije (${brojSlajdova} slajdova) — molimo pričekajte 30–60 sekundi...`);
+
+  const systemPrompt = `Ti si iskusan nastavnik i LaTeX Beamer ekspert. Generisuješ kompletne profesionalne prezentacije.
+
+REFERENTNA STRUKTURA (slijedi je tačno):
+- Preambula: isti paketi (beamer, tikz, circuitikz, tcolorbox, fontawesome5, booktabs, colortbl, multicol, amsmath)
+- Boje: primaryblue, secondaryblue, accentorange, accentgreen, darkgray, lightgray, warningred, goldcolor, purplecolor
+- Beamer tema: prilagodi prema zadanoj temi boja
+- Custom tcolorbox: infobox, importantbox, successbox — OBAVEZNO
+- Footline: isti 3-column format sa brojevima stranica
+- Slajd 1: naslovni sa tikzpicture pozadinom (fill pozadinska boja, circles za dekoraciju)
+- Slajd 2: sadržaj u 3 kolone (columns + blocks)
+- Ostali slajdi: columns[T] layout, circuitikz dijagrami gdje odgovaraju, tabele sa rowcolor
+- Zadnji slajd: zaključni sa tikzpicture pozadinom i node sa ključnim tačkama
+
+OBAVEZNA PRAVILA:
+1. Vrati KOMPLETAN LaTeX kod od \\documentclass do \\end{document}
+2. Bez markdown, bez objašnjenja — samo čisti LaTeX
+3. Sadržaj STRUČNO TAČAN za zadanu temu i predmet
+4. Jezik: bosanski/hrvatski ijekavica
+5. Svaki slajd sa \\begin{frame}{Naslov} ... \\end{frame}
+6. Koristi circuitikz za elektronske sheme gdje relevantno
+7. Koristi tikz za dijagrame, blok sheme, vremenske linije
+8. Koristi tcolorbox boxove (infobox, importantbox, successbox)
+9. Koristi fontawesome5 ikone
+10. Tabele sa rowcolor{primaryblue!20} ili rowcolor{primaryblue}
+11. Svaki slajd ima smisleni, obrazovni sadržaj — nije prazan
+12. Naslovni slajd: ime predmeta, tema, nastavnik, škola, datum
+13. Slajd sa sadržajem: pregled svih poglavlja
+14. Zaključni slajd: ključne tačke u tcolorbox-u`;
+
+  const userPrompt = `Generiši kompletnu LaTeX Beamer prezentaciju sa sljedećim parametrima:
+
+Škola: ${skola}
+Predmet: ${predmet}
+Tema: ${tema}
+Nastavnik: ${nastavnik}
+Razred: ${razred}
+Tip: ${tipPrez}
+Broj slajdova: ${brojSlajdova}
+Beamer tema boja: ${beamerTema}
+${napomene ? `Napomene: ${napomene}` : ''}
+
+Referentna preambula (koristi identičnu strukturu, prilagodi boje prema temi ${beamerTema}):
+${ORIGINAL_PREZ}
+
+VAŽNO: Generiši ${brojSlajdova} slajdova sa potpunim sadržajem za temu "${tema}".
+Za temu "${beamerTema}": 
+- "Madrid blue" → primaryblue={RGB}{0,73,135}, secondaryblue={RGB}{0,114,198}
+- "Boadilla teal" → primaryblue={RGB}{0,96,96}, secondaryblue={RGB}{0,160,144}
+- "Warsaw dark" → primaryblue={RGB}{26,26,46}, secondaryblue={RGB}{59,59,107}
+- "AnnArbor red" → primaryblue={RGB}{139,0,0}, secondaryblue={RGB}{192,57,43}
+
+Vrati KOMPLETAN LaTeX dokument.`;
+
+  try {
+    // Koristi Render env varijablu ili direktan ključ ako je potrebno
+    const resp = await fetch('https://api.mistral.ai/v1/chat/completions', {
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':`Bearer ${getMistralKey()}`
+      },
+      body:JSON.stringify({
+        model:'mistral-large-latest',
+        max_tokens:16000,
+        temperature:0.25,
+        messages:[
+          {role:'system',content:systemPrompt},
+          {role:'user',content:userPrompt}
+        ]
+      })
+    });
+
+    if(!resp.ok){
+      const e=await resp.json();
+      throw new Error(e.error?.message||`HTTP ${resp.status}`);
+    }
+
+    const data=await resp.json();
+    let latex=data.choices[0].message.content.trim();
+
+    // Čišćenje markdown
+    latex=latex.replace(/^```latex[^\n]*/im,'').replace(/^```tex[^\n]*/im,'')
+               .replace(/^```[^\n]*/im,'').replace(/```[\s\S]*$/gim,'').trim();
+
+    const docStart=latex.indexOf('\\documentclass');
+    if(docStart>0) latex=latex.substring(docStart);
+
+    if(!latex.includes('\\documentclass')){
+      document.getElementById('latexOut').value='% DEBUG:\n'+latex;
+      document.getElementById('resultWrap').classList.add('show');
+      throw new Error('AI nije vratio validan LaTeX. Pogledaj editor.');
+    }
+    if(!latex.includes('\\end{document}')) latex+='\n\\end{document}';
+
+    document.getElementById('latexOut').value=latex;
+    document.getElementById('resultWrap').classList.add('show');
+    document.getElementById('compileCard').classList.add('show');
+    setStatus('success',`✓ Prezentacija generisana — ${brojSlajdova} slajdova, tema: ${tema}`);
+    document.getElementById('resultWrap').scrollIntoView({behavior:'smooth',block:'start'});
+
+  } catch(err){
+    console.error(err);
+    setStatus('error','Greška: '+err.message);
+  } finally {
+    setLoading(false);
+  }
+}
+
+// Mistral ključ — čita iz URL parametra, sessionStorage ili env proxy
+function getMistralKey(){
+  // Pokušaj iz session (ako korisnik unese ručno)
+  const manual=sessionStorage.getItem('mistral_key');
+  if(manual) return manual;
+  // Fallback — ako postoji input (ako ga dodas)
+  const inp=document.getElementById('apiKeyInput');
+  if(inp&&inp.value) return inp.value;
+  // Ako ideš kroz backend proxy, mijenjaj URL iznad
+  throw new Error('API ključ nije pronađen. Dodaj ga u Render Environment Variables kao MISTRAL_API_KEY i postavi backend proxy, ili ga unesi ručno ispod.');
+}
+
+async function compileTexlive(){
+  const latex=document.getElementById('latexOut').value;
+  if(!latex) return;
+  setCompStatus('info','Kompajliranje — molimo pričekajte (može potrajati 30s)...');
+  document.getElementById('pdfWrap').classList.remove('show');
+  try{
+    const isLocal=window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1';
+    const BACKEND=isLocal?'http://localhost:5000/compile':'https://latex-proxy-server.onrender.com/compile';
+    const r=await fetch(BACKEND,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({latex})});
+    if(!r.ok){const e=await r.json();throw new Error(e.error||'Greška kompajliranja')}
+    const ct=r.headers.get('content-type')||'';
+    if(ct.includes('pdf')){
+      const blob=await r.blob();
+      const url=URL.createObjectURL(blob);
+      document.getElementById('pdfFrame').src=url;
+      document.getElementById('pdfWrap').classList.add('show');
+      document.getElementById('compStatusTxt').innerHTML=
+        '✓ PDF generisan! &nbsp;<a href="'+url+'" download="prezentacija.pdf" style="color:var(--green);font-weight:bold">⬇ Skini PDF</a>';
+      document.getElementById('compStatus').className='status success';
+      document.getElementById('compStatus').style.display='flex';
+    } else throw new Error('Server nije vratio PDF');
+  }catch(err){
+    setCompStatus('error','❌ '+err.message+' — pokušaj Overleaf');
+  }
+}
+
+function openOverleaf(){
+  const latex=document.getElementById('latexOut').value;
+  if(!latex) return;
+  const form=document.createElement('form');
+  form.method='POST';form.action='https://www.overleaf.com/docs';form.target='_blank';
+  const s=document.createElement('input');s.type='hidden';s.name='snip';s.value=latex;
+  const n=document.createElement('input');n.type='hidden';n.name='snip_name';n.value='prezentacija.tex';
+  form.append(s,n);document.body.appendChild(form);form.submit();document.body.removeChild(form);
+  setCompStatus('success','Overleaf otvoren u novom tabu — klikni Recompile pa Download PDF.');
+}
+
+function copyLatex(){
+  navigator.clipboard.writeText(document.getElementById('latexOut').value)
+    .then(()=>setStatus('success','LaTeX kod kopiran!'));
+}
+function downloadLatex(){
+  const t=document.getElementById('latexOut').value;
+  const fn=`prez_${(document.getElementById('predmet').value||'').replace(/\s+/g,'_')}_${(document.getElementById('tema').value||'').replace(/\s+/g,'_')}.tex`.toLowerCase();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));
+  a.download=fn;a.click();
+}
+function showCompile(){
+  document.getElementById('compileCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function setLoading(on){
+  document.getElementById('genBtn').disabled=on;
+  document.getElementById('btnSpin').style.display=on?'block':'none';
+  document.getElementById('btnTxt').textContent=on?'Generisanje...':'✦ Generiši Prezentaciju';
+}
+function setStatus(type,msg){
+  const b=document.getElementById('status');
+  b.className='status '+type;
+  document.getElementById('statusTxt').textContent=msg;
+}
+function setCompStatus(type,msg){
+  const b=document.getElementById('compStatus');
+  b.className='status '+type;
+  document.getElementById('compStatusTxt').textContent=msg;
+  b.style.display='flex';
+}
+
+// =====================
+// API KEY MANAGEMENT
+// Dodaj API key input dinamički ako treba
+// =====================
+(function(){
+  // Provjeri da li je key u session
+  const saved=sessionStorage.getItem('mistral_key');
+  // Kreiraj diskretan API key input ispod prve kartice
+  const apiDiv=document.createElement('div');
+  apiDiv.className='card';
+  apiDiv.style.cssText='margin-top:-8px;margin-bottom:24px;';
+  apiDiv.innerHTML=`
+    <div class="card-head">
+      <div class="card-head-icon icon-gold">🔑</div>
+      <div class="card-head-label">Mistral API Ključ</div>
+    </div>
+    <div class="card-body">
+      <div class="hint-box">
+        ⓘ Ključ se čuva samo u session memoriji browsera i nigdje ne šalje osim Mistral API-ju.<br>
+        Besplatan ključ: <strong>console.mistral.ai</strong>
+      </div>
+      <div class="field">
+        <label>API Key</label>
+        <input type="password" id="apiKeyInput" placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" value="${saved||''}">
+      </div>
+    </div>`;
+  // Ubaci ispod headera
+  const wrap=document.querySelector('.wrap');
+  const header=wrap.querySelector('header');
+  header.after(apiDiv);
+  
+  document.getElementById('apiKeyInput').addEventListener('input',function(){
+    sessionStorage.setItem('mistral_key',this.value);
+  });
+  
+  // Override getMistralKey da koristi input
+  window.getMistralKey=function(){
+    const v=document.getElementById('apiKeyInput').value.trim();
+    if(!v) throw new Error('Unesite Mistral API ključ!');
+    return v;
+  };
+})();
+</script>
+</body>
+</html>
